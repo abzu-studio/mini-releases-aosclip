@@ -1,4 +1,18 @@
+<div align="center">
+
 # aosclip
+
+**Clipboard history, region capture, OCR and send to your AI agent.**<br>
+The clipboard and screenshots of [Agent OS](https://github.com/abzu-studio/agent-os), on its own.
+
+[![Release](https://img.shields.io/github/v/release/abzu-studio/mini-releases-aosclip?label=release&color=3341c9&style=flat-square)](https://github.com/abzu-studio/mini-releases-aosclip/releases/latest)
+[![Signed](https://img.shields.io/badge/builds-signed-3341c9?style=flat-square)](https://github.com/abzu-studio/agent-os/blob/main/docs/supply-chain.md#tool-releases)
+[![Rust](https://img.shields.io/badge/rust-LTO-0c1117?style=flat-square)](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosclip)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0c1117?style=flat-square)](LICENSE)
+
+[Install](#install) · [Releases](https://github.com/abzu-studio/mini-releases-aosclip/releases) · [Agent OS](https://github.com/abzu-studio/agent-os) · [Issues](https://github.com/abzu-studio/agent-os/issues)
+
+</div>
 
 Clipboard history and screenshots for Agent OS.
 
@@ -44,3 +58,23 @@ aosclip copy <id>   # put an entry back on the clipboard
 aosclip delete <id>
 aosclip clear
 ```
+
+## Install
+
+In [Agent OS](https://github.com/abzu-studio/agent-os) it is already there. On its own, on any x86-64 Linux with
+a Wayland desktop: download the latest release, check its signature against
+the Agent OS release key, and put it on your `PATH`.
+
+```sh
+u=https://github.com/abzu-studio/mini-releases-aosclip/releases/latest/download
+curl -fLO $u/aosclip-x86_64.tar.gz -fLO $u/SHA256SUMS -fLO $u/SHA256SUMS.sig
+curl -fLo release-signers https://raw.githubusercontent.com/abzu-studio/agent-os/main/.github/release-signers
+ssh-keygen -Y verify -f release-signers -I release@agent-os -n file -s SHA256SUMS.sig < SHA256SUMS && sha256sum -c SHA256SUMS
+tar xf aosclip-x86_64.tar.gz && install -Dm755 -t ~/.local/bin aosclip/aosclip
+```
+
+## Source
+
+This repository is a read-only mirror of
+[`tools/crates/aosclip`](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosclip), updated on every change
+to it. Issues, ideas and pull requests go to [Agent OS](https://github.com/abzu-studio/agent-os).
