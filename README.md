@@ -1,4 +1,18 @@
+<div align="center">
+
 # snip
+
+**Clipboard history, region capture, OCR and send to your AI agent.**<br>
+The clipboard and screenshots of [Agent OS](https://github.com/abzu-studio/agent-os), on its own.
+
+[![Release](https://img.shields.io/github/v/release/abzu-studio/mini-releases-snip?label=release&color=3341c9&style=flat-square)](https://github.com/abzu-studio/mini-releases-snip/releases/latest)
+[![Signed](https://img.shields.io/badge/builds-signed-3341c9?style=flat-square)](https://github.com/abzu-studio/agent-os/blob/main/docs/supply-chain.md#tool-releases)
+[![Rust](https://img.shields.io/badge/rust-LTO-0c1117?style=flat-square)](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/snip)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0c1117?style=flat-square)](LICENSE)
+
+[Install](#install) · [Releases](https://github.com/abzu-studio/mini-releases-snip/releases) · [Agent OS](https://github.com/abzu-studio/agent-os) · [Issues](https://github.com/abzu-studio/agent-os/issues)
+
+</div>
 
 Clipboard history and screenshots for Agent OS.
 
@@ -63,3 +77,34 @@ event, so the app reads the pasteboard's change count twice a second, a
 single integer the system coalesces; copies a password manager marks as
 concealed are never kept. The first capture asks for Screen Recording
 permission. Its accent colour follows your Mac's (System Settings, Appearance), or the one picked in View > Accent in another Agent OS app.
+
+## Install
+
+In [Agent OS](https://github.com/abzu-studio/agent-os) it is already there. On its own, on any x86-64 Linux with
+a Wayland desktop: download the latest release, check its signature against
+the Agent OS release key, and put it on your `PATH`.
+
+```sh
+u=https://github.com/abzu-studio/mini-releases-snip/releases/latest/download
+curl -fLO $u/snip-x86_64.tar.gz -fLO $u/SHA256SUMS -fLO $u/SHA256SUMS.sig
+curl -fLo release-signers https://raw.githubusercontent.com/abzu-studio/agent-os/main/.github/release-signers
+ssh-keygen -Y verify -f release-signers -I release@agent-os -n file -s SHA256SUMS.sig < SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
+tar xf snip-x86_64.tar.gz && install -Dm755 -t ~/.local/bin snip/snip
+```
+
+### macOS
+
+A full macOS app on the Liquid Glass UI kit, for macOS 26 or later on Apple silicon or
+Intel. Download [`snip-macos.dmg`](https://github.com/abzu-studio/mini-releases-snip/releases/latest/download/snip-macos.dmg)
+with `SHA256SUMS` and its signature, check them the same way (`shasum -a 256
+-c --ignore-missing SHA256SUMS` after `ssh-keygen -Y verify`), open it and
+drag snip to Applications. The app is open source and not notarized by Apple, so
+macOS refuses it the first time: choose **Open Anyway** in System Settings,
+Privacy & Security, or run `xattr -dr com.apple.quarantine /Applications/snip.app`
+once.
+
+## Source
+
+This repository is a read-only mirror of
+[`tools/crates/snip`](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/snip), updated on every change
+to it. Issues, ideas and pull requests go to [Agent OS](https://github.com/abzu-studio/agent-os).
